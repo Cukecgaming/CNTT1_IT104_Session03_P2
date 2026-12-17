@@ -3,43 +3,116 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Xe về quê dịp Tết – Hội đồng hương</title>
+    <title>Tiệm hoa Mùa Xuân – Đặt hoa giao tận nơi</title>
   </head>
   <body>
-  <h1>Đặt chỗ xe về quê dịp Tết</h1>
-    <form action="/dat-cho-xe" method="post">
-      <p>
-        <label for="ho-ten">Họ tên</label>
-        <input type="text" id="ho-ten" name="ho_ten" required>
-      </p>
-      <p>
-        <label for="so-dien-thoai">Số điện thoại</label>
-        <input type="tel" id="so-dien-thoai" name="so_dien_thoai" pattern="0[0-9]{9}" required>
-      </p>
-      <p>
-        <label for="email">Thư điện tử</label>
-        <input type="email" id="email" name="email">
-      </p>
-      <p>
-        <label for="so-ghe">Số ghế</label>
-        <input type="number" id="so-ghe" name="so_ghe" min="1" max="4" value="1" required>
-      </p>
-      <p>
-        <label for="ngay-di">Ngày đi</label>
-        <input type="date" id="ngay-di" name="ngay_di" required>
-      </p>
-      <p>
-        Điểm đón:
-        <input type="radio" id="cong-truong" name="diem_don" value="cong_truong" required>
-        <label for="cong-truong">Cổng trường</label>
-        <input type="radio" id="ky-tuc-xa" name="diem_don" value="ky_tuc_xa">
-        <label for="ky-tuc-xa">Cổng ký túc xá</label>
-      </p>
-      <p>
-        <label for="ghi-chu">Ghi chú cho nhà xe</label>
-        <textarea id="ghi-chu" name="ghi_chu" maxlength="100"></textarea>
-      </p>
-      <button type="submit">Đặt chỗ</button>
-    </form>
+    <header>
+      <p>Tiệm hoa Mùa Xuân</p>
+      <nav>
+        <ul>
+          <li><a href="#mau-hoa">Mẫu hoa theo dịp</a></li>
+          <li><a href="#dat-hoa">Đặt hoa</a></li>
+          <li><a href="#luu-y">Lưu ý giao hàng</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Đặt hoa tươi giao tận nơi</h1>
+      <p>Chọn mẫu hoa theo dịp và điền thông tin giao nhận. Tiệm sẽ xác nhận đơn và giao đúng ngày hẹn.</p>
+<section id="mau-hoa">
+  <h2>Mẫu hoa theo dịp</h2>
+  <table border="1">
+    <thead>
+      <tr>
+        <th>Dịp tặng hoa</th>
+        <th>Giá tham khảo</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Hoa sinh nhật</td>
+        <td>250.000 đồng</td>
+      </tr>
+      <tr>
+        <td>Hoa khai trương</td>
+        <td>700.000 đồng</td>
+      </tr>
+      <tr>
+        <td>Hoa chúc mừng kỷ niệm</td>
+        <td>400.000 đồng</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+    
+      <section id="dat-hoa">
+        <h2>Đặt hoa</h2>
+        <p>Điền thông tin người gửi, người nhận và lời chúc để tiệm chuẩn bị đơn hàng.</p>
+
+        <form action="/dat-hoa" method="post">
+          <p>
+            <label for="ten-nguoi-gui">Tên người gửi</label>
+            <input type="text" id="ten-nguoi-gui" name="ten_nguoi_gui" minlength="2" placeholder="Ví dụ: Nguyễn Văn An" required>
+          </p>
+
+          <p>
+            <label for="sdt-nguoi-gui">Số điện thoại người gửi</label>
+            <input type="tel" id="sdt-nguoi-gui" name="sdt_nguoi_gui" pattern="0[0-9]{9}" maxlength="10" placeholder="0912345678" required>
+          </p>
+
+          <p>
+            <input type="checkbox" id="giau-ten" name="giau_ten" value="co">
+            <label for="giau-ten">Giấu tên người gửi khi giao hoa</label>
+          </p>
+
+          <p>
+            <label for="dip-tang">Dịp tặng hoa</label>
+            <select id="dip-tang" name="dip_tang">
+              <option value="sinh_nhat">Hoa sinh nhật</option>
+              <option value="khai_truong">Hoa khai trương</option>
+              <option value="chuc_mung">Hoa chúc mừng kỷ niệm</option>
+            </select>
+          </p>
+
+          <p>
+            <label for="ten-nguoi-nhan">Tên người nhận</label>
+            <input type="text" id="ten-nguoi-nhan" name="ten_nguoi_nhan" minlength="2" placeholder="Ví dụ: Trần Thị Bình" required>
+          </p>
+
+          <p>
+            <label for="dia-chi">Địa chỉ giao hoa</label>
+            <input type="text" id="dia-chi" name="dia_chi" minlength="5" placeholder="Số nhà, đường, phường/xã, quận/huyện" required>
+          </p>
+
+          <p>
+            <label for="ngay-giao">Ngày giao</label>
+            <input type="date" id="ngay-giao" name="ngay_giao" required>
+          </p>
+
+          <p>
+            <label for="loi-chuc">Lời chúc (tối đa 200 ký tự)</label>
+            <textarea id="loi-chuc" name="loi_chuc" maxlength="200" placeholder="Viết lời chúc ngắn gọn để ghi lên thiệp..."></textarea>
+          </p>
+
+          <button type="submit">Gửi đơn đặt hoa</button>
+          <button type="reset">Nhập lại</button>
+        </form>
+      </section>
+    </main>
+
+    <aside id="luu-y">
+      <h2>Lưu ý giao hàng</h2>
+      <ul>
+        <li>Lời chúc tối đa 200 ký tự để đảm bảo viết vừa tấm thiệp.</li>
+        <li>Nếu chọn giấu tên, tiệm sẽ không ghi thông tin người gửi trên thiệp và phiếu giao.</li>
+        <li>Tiệm giao hoa trong khung giờ từ 8 giờ đến 20 giờ mỗi ngày.</li>
+      </ul>
+    </aside>
+<hr>
+    <footer>
+      <p>Tiệm hoa Mùa Xuân là cửa hàng hư cấu của bài thực hành.</p>
+      <p>Hỗ trợ đơn hàng từ 8 giờ đến 20 giờ hàng ngày.</p>
+    </footer>
   </body>
 </html>
